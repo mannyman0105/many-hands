@@ -139,7 +139,9 @@ Start the app in a second terminal, then open <http://localhost:5173/many-hands/
 npm run dev:emulator
 ```
 
-The microphone buttons use the browser's Web Speech API. Voice input is available only in browsers that support speech recognition and have microphone permission. AI search uses the same configured assistant Worker as the chat assistant; set `VITE_ENABLE_ASSISTANT=true` and `VITE_CHAT_ENDPOINT` to its URL.
+The microphone buttons use the browser's Web Speech API for voice-to-text. Voice input is available only in browsers that support speech recognition and have microphone permission. The read-only AI assistant searches tasks, members, and issues through the configured Worker; set `VITE_ENABLE_ASSISTANT=true` and `VITE_CHAT_ENDPOINT` to its URL.
+
+To deploy or update the AI Worker, configure `OPENROUTER_API_KEY` as a Cloudflare secret from the `worker` directory with `npx wrangler secret put OPENROUTER_API_KEY`, then run `npm run deploy`. Keep the key out of source control. The Worker’s Firebase project ID and rate-limit KV namespace in `worker/wrangler.toml` must belong to the same Firebase project and Cloudflare account.
 
 To check a production build:
 

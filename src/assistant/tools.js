@@ -4,8 +4,9 @@
 import { addComment, deleteComment, takeTask, updateTask } from '../lib/api.js';
 
 export const TASK_STATUS = { todo: 'To do', doing: 'Doing', done: 'Done' };
-export const READ_TOOLS = new Set(['find_tasks', 'find_issues']);
-export const WRITE_TOOLS = new Set(['take_task', 'set_my_task_status', 'add_comment']);
+export const READ_TOOLS = new Set(['find_tasks', 'find_issues', 'find_members']);
+export const WRITE_TOOLS = new Set();
+export { findMembers } from './member-search.js';
 const COMMENT_MAX = 2000;
 const FIND_LIMIT = 15;
 

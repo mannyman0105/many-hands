@@ -8,7 +8,7 @@ import { Modal, firstName } from '../components/ui.jsx';
 import { CHAT_ENDPOINT } from './config.js';
 import { ChatError, streamChat } from './client.js';
 import { buildSystemPrompt, requestMessages } from './prompt.js';
-import { READ_TOOLS, WRITE_TOOLS, findIssues, findTasks, parseArgs, planAction, runAction, undoAction } from './tools.js';
+import { READ_TOOLS, WRITE_TOOLS, findIssues, findMembers, findTasks, parseArgs, planAction, runAction, undoAction } from './tools.js';
 import { chatError } from './messages.js';
 import VoiceInput from '../components/VoiceInput.jsx';
 import ActionCard from './ActionCard.jsx';
@@ -18,7 +18,7 @@ import './assistant.css';
 
 const STORE = 'mh-assistant';
 const MAX_ROUNDS = 3; // model calls per message, so a lookup can be followed by an answer
-const SUGGESTIONS = ['What needs a volunteer?', 'Show my tasks', 'Which issues are at risk?'];
+const SUGGESTIONS = ['Search tasks about supplies', 'Find members with open tasks', 'Which issues need help?'];
 
 function loadChat() {
   try {
@@ -182,7 +182,9 @@ export default function Assistant() {
         for (const call of toolCalls) {
           if (READ_TOOLS.has(call.name)) {
             const args = parseArgs(call.arguments) || {};
-            const result = call.name === 'find_issues' ? findIssues(args, ctx) : findTasks(args, ctx);
+            const result = call.name === 'find_issues'
+              ? findIssues(args, ctx)
+              : call.name === 'find_members' ? findMembers(args, ctx) : findTasks(args, ctx);
             hist = withToolResult(hist, call.id, result);
             lookedUp = true;
           } else if (WRITE_TOOLS.has(call.name)) {
@@ -344,7 +346,7 @@ export default function Assistant() {
                 <div className="assistant-empty enter">
                   <span className="assistant-spark"><Sparkle width="34" height="34" /></span>
                   <h2 className="headline-sm">Hi, {firstName(member.name)}.</h2>
-                  <p className="sub">Ask what needs a volunteer, take a task, update yours, or leave a comment. You'll confirm every change.</p>
+                  <p className="sub">Search community tasks, members, and issues. I can only read, not change anything.</p>
                   <div className="chips">
                     {SUGGESTIONS.map((s) => (
                       <button key={s} type="button" className="chip" onClick={() => send(s)} disabled={!online}>{s}</button>
@@ -420,7 +422,7 @@ export default function Assistant() {
                   ref={attachInput}
                   className="composer-input"
                   rows={1}
-                  placeholder={online ? 'Ask about tasks, or ask me to do something' : 'Offline'}
+                  placeholder={online ? 'Search tasks, members, or issues' : 'Offline'}
                   value={draft}
                   maxLength={4000}
                   disabled={!online}

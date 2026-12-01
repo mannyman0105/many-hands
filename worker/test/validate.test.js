@@ -29,22 +29,24 @@ test('requires the last message to come from the user', () => {
   assert.ok(validateBody({ messages: [user(), { role: 'assistant', content: 'x' }] }).error);
 });
 test('allows only listed origins', () => {
-  const list = 'https://jmiel-tech.github.io, http://localhost:5173';
+  const list = 'https://mannyman0105.github.io, https://jmiel-tech.github.io, http://localhost:5173';
   assert.equal(allowedOrigin('http://localhost:5173', list), 'http://localhost:5173');
+  assert.equal(allowedOrigin('https://mannyman0105.github.io', list), 'https://mannyman0105.github.io');
   assert.equal(allowedOrigin('https://jmiel-tech.github.io', list), 'https://jmiel-tech.github.io');
+  assert.equal(allowedOrigin('https://mannyman0105.github.io.evil.example', list), null);
   assert.equal(allowedOrigin('https://evil.example', list), null);
   assert.equal(allowedOrigin('https://jmiel-tech.github.io.evil.example', list), null);
   assert.equal(allowedOrigin(null, list), null);
 });
 
-const call = (id, name = 'take_task', args = '{"task_id":"t1"}') => ({ id, type: 'function', function: { name, arguments: args } });
+const call = (id, name = 'find_tasks', args = '{"query":"supplies"}') => ({ id, type: 'function', function: { name, arguments: args } });
 const asks = (calls) => ({ role: 'assistant', content: '', tool_calls: calls });
 const result = (id, content = '{"ok":true}') => ({ role: 'tool', tool_call_id: id, content });
 
 test('accepts a listed tool call followed by its result', () => {
   const { messages, error } = validateBody({ messages: [user(), asks([call('c1')]), result('c1')] });
   assert.equal(error, undefined);
-  assert.equal(messages[1].tool_calls[0].function.name, 'take_task');
+  assert.equal(messages[1].tool_calls[0].function.name, 'find_tasks');
   assert.equal(messages[2].tool_call_id, 'c1');
 });
 test('rejects tools that are not on the list', () => {
@@ -61,8 +63,8 @@ test('requires every tool call to be answered before the conversation goes on', 
 test('rejects too many tool calls or oversized arguments', () => {
   const many = Array.from({ length: MAX_TOOL_CALLS + 1 }, (_, i) => call(`c${i}`));
   assert.ok(validateBody({ messages: [user(), asks(many), ...many.map((c) => result(c.id))] }).error);
-  assert.ok(validateBody({ messages: [user(), asks([call('c1', 'add_comment', 'x'.repeat(3000))]), result('c1')] }).error);
+  assert.ok(validateBody({ messages: [user(), asks([call('c1', 'find_tasks', 'x'.repeat(3000))]), result('c1')] }).error);
 });
 test('the tool list offered to the model is fixed', () => {
-  assert.deepEqual([...TOOL_NAMES].sort(), ['add_comment', 'find_issues', 'find_tasks', 'set_my_task_status', 'take_task']);
+  assert.deepEqual([...TOOL_NAMES].sort(), ['find_issues', 'find_members', 'find_tasks']);
 });
