@@ -1,9 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
-// The choice is per device. With no choice saved, the app follows the system setting.
-// index.html runs the same logic before first paint, so there's no white flash in dark mode.
+// The choice is per device. New installs start with the red-and-black dark palette.
 const KEY = 'many-hands-theme';
-const systemDark = () => window.matchMedia?.('(prefers-color-scheme: dark)').matches;
 
 function saved() {
   try {
@@ -16,27 +14,16 @@ function saved() {
 
 function apply(theme) {
   document.documentElement.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#121214' : '#1F5E4E');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#080809' : '#c41230');
 }
 
 const ThemeContext = createContext(null);
 export const useTheme = () => useContext(ThemeContext);
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => saved() || (systemDark() ? 'dark' : 'light'));
+  const [theme, setTheme] = useState(() => saved() || 'dark');
 
   useEffect(() => apply(theme), [theme]);
-
-  // Follow system changes until the user picks a theme themselves.
-  useEffect(() => {
-    const media = window.matchMedia?.('(prefers-color-scheme: dark)');
-    if (!media) return undefined;
-    const onChange = () => {
-      if (!saved()) setTheme(media.matches ? 'dark' : 'light');
-    };
-    media.addEventListener('change', onChange);
-    return () => media.removeEventListener('change', onChange);
-  }, []);
 
   const value = useMemo(() => ({
     theme,

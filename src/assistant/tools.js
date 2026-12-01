@@ -4,7 +4,7 @@
 import { addComment, deleteComment, takeTask, updateTask } from '../lib/api.js';
 
 export const TASK_STATUS = { todo: 'To do', doing: 'Doing', done: 'Done' };
-export const READ_TOOLS = new Set(['find_tasks']);
+export const READ_TOOLS = new Set(['find_tasks', 'find_issues']);
 export const WRITE_TOOLS = new Set(['take_task', 'set_my_task_status', 'add_comment']);
 const COMMENT_MAX = 2000;
 const FIND_LIMIT = 15;
@@ -52,6 +52,17 @@ export function findTasks(args, ctx) {
     });
   }
   return { count: rows.length, tasks: rows.slice(0, FIND_LIMIT) };
+}
+
+// The model selects issue ids from the community data; this function returns only existing issues.
+export function findIssues(args, ctx) {
+  const ids = Array.isArray(args?.issue_ids)
+    ? new Set(args.issue_ids.filter((id) => typeof id === 'string'))
+    : new Set();
+  const issues = ctx.issues
+    .filter((issue) => ids.has(issue.id))
+    .map(({ id, title, description, status }) => ({ id, title, description, status }));
+  return { count: issues.length, issues };
 }
 
 // Turns a proposed action into a card: { status: 'pending', ... } or { status: 'refused', reason, alternative }.

@@ -8,8 +8,9 @@ import { Modal, firstName } from '../components/ui.jsx';
 import { CHAT_ENDPOINT } from './config.js';
 import { ChatError, streamChat } from './client.js';
 import { buildSystemPrompt, requestMessages } from './prompt.js';
-import { READ_TOOLS, WRITE_TOOLS, findTasks, parseArgs, planAction, runAction, undoAction } from './tools.js';
+import { READ_TOOLS, WRITE_TOOLS, findIssues, findTasks, parseArgs, planAction, runAction, undoAction } from './tools.js';
 import { chatError } from './messages.js';
+import VoiceInput from '../components/VoiceInput.jsx';
 import ActionCard from './ActionCard.jsx';
 import Markdown from './Markdown.jsx';
 import { ArrowUp, Sparkle, Stop } from './icons.jsx';
@@ -180,7 +181,9 @@ export default function Assistant() {
         let awaiting = false;
         for (const call of toolCalls) {
           if (READ_TOOLS.has(call.name)) {
-            hist = withToolResult(hist, call.id, findTasks(parseArgs(call.arguments) || {}, ctx));
+            const args = parseArgs(call.arguments) || {};
+            const result = call.name === 'find_issues' ? findIssues(args, ctx) : findTasks(args, ctx);
+            hist = withToolResult(hist, call.id, result);
             lookedUp = true;
           } else if (WRITE_TOOLS.has(call.name)) {
             const plan = planAction(call.name, call.arguments, ctx);
@@ -423,6 +426,10 @@ export default function Assistant() {
                   disabled={!online}
                   onChange={(e) => setDraft(e.target.value)}
                   onKeyDown={onKeyDown}
+                />
+                <VoiceInput
+                  onTranscript={(text) => setDraft((current) => `${current}${current.trim() ? ' ' : ''}${text}`)}
+                  disabled={!online || busy || working}
                 />
                 {busy ? (
                   <button type="button" className="send" onClick={stop} aria-label="Stop answering">

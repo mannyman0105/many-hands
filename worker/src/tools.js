@@ -8,6 +8,21 @@ export const TOOLS = [
   {
     type: 'function',
     function: {
+      name: 'find_issues',
+      description: 'Select the issues that best match a natural-language search. Read-only; return only ids from the supplied community data.',
+      parameters: {
+        type: 'object',
+        properties: {
+          issue_ids: { type: 'array', items: { type: 'string' }, maxItems: 100 },
+        },
+        required: ['issue_ids'],
+        additionalProperties: false,
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
       name: 'find_tasks',
       description: 'Look up tasks. Read-only.',
       parameters: {

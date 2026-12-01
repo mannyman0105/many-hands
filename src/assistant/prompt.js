@@ -35,7 +35,7 @@ export function buildSystemPrompt({ communityName, uid, meName, members, issues,
     const its = tasksFor(issue.id);
     const health = issueHealth(its);
     const chunk = [
-      `- Issue "${clean(issue.title, 120)}" [${ISSUE_STATUS[issue.status] || issue.status}; health: ${health.label}; ${health.assigned} of ${health.total} tasks have someone] owner: ${holder(issue.ownerId)}`,
+      `- Issue id=${issue.id} "${clean(issue.title, 120)}" [${ISSUE_STATUS[issue.status] || issue.status}; health: ${health.label}; ${health.assigned} of ${health.total} tasks have someone] owner: ${holder(issue.ownerId)}`,
       issue.description ? `  Description: ${clean(issue.description, 300)}` : null,
       ...its.map((t) => `  - Task id=${t.id} "${clean(t.title, 120)}" [${TASK_STATUS[t.status] || t.status}] held by: ${holder(t.assigneeId)}${t.description ? `. ${clean(t.description, 160)}` : ''}`),
     ].filter(Boolean).join('\n');
@@ -47,7 +47,7 @@ export function buildSystemPrompt({ communityName, uid, meName, members, issues,
     size += chunk.length;
   }
   if (omitted) issueLines.push(`(${omitted} more active issue(s) not shown; use find_tasks to look them up)`);
-  if (resolved.length) issueLines.push(`Resolved issues: ${resolved.slice(0, 15).map((i) => `"${clean(i.title, 80)}"`).join(', ')}`);
+  if (resolved.length) issueLines.push(`Resolved issues: ${resolved.slice(0, 15).map((i) => `id=${i.id} "${clean(i.title, 80)}"`).join(', ')}`);
 
   return [
     `You are the Many Hands assistant for ${clean(communityName, 80)}, a volunteer group. Many Hands shows which tasks still need someone.`,
@@ -55,6 +55,7 @@ export function buildSystemPrompt({ communityName, uid, meName, members, issues,
     '',
     'Actions (tools). The member sees a Confirm / Cancel card for every change, so never say a change is done until a tool result says "ok": true.',
     '- find_tasks: look up tasks by text, scope or status.',
+    '- find_issues: select matching issue ids from the community data.',
     '- take_task: only for a task nobody holds.',
     '- set_my_task_status: only for a task held by "you".',
     '- add_comment: on any task. Write the comment in the member\'s words.',

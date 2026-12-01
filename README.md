@@ -139,6 +139,8 @@ Start the app in a second terminal, then open <http://localhost:5173/many-hands/
 npm run dev:emulator
 ```
 
+The microphone buttons use the browser's Web Speech API. Voice input is available only in browsers that support speech recognition and have microphone permission. AI search uses the same configured assistant Worker as the chat assistant; set `VITE_ENABLE_ASSISTANT=true` and `VITE_CHAT_ENDPOINT` to its URL.
+
 To check a production build:
 
 ```bash
@@ -148,6 +150,22 @@ npm run build
 ```bash
 npm run preview
 ```
+
+## Seed stress-test data
+
+Start the local Firebase emulators, then seed realistic synthetic community data:
+
+```bash
+npm run emulators
+```
+
+In another terminal:
+
+```bash
+npm run seed:stress
+```
+
+This writes 20 synthetic members, 60 issues, and 200 tasks to the **local Firestore emulator only**. Every member is assigned 10 tasks across 5 issues. The seed uses deterministic `stress_*` document IDs, so rerunning it replaces only those fixture documents; it does not delete or modify other emulator data. It never connects to the configured live Firebase project.
 
 ## Data model
 

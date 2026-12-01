@@ -87,18 +87,18 @@
   --ink-inv-2: #a1a1a6;
 
   /* ---- Colors: accent ---- */
-  --accent: #1f5e4e;           /* button fill */
+  --accent: #c41230;           /* button fill */
   --on-accent: #ffffff;
-  --link: #1f5e4e;
-  --link-hover: #174a3d;
-  --accent-on-dark: #7fd8b8;   /* links and focus on dark bands */
-  --accent-soft: rgba(31, 94, 78, 0.1);
-  --accent-ring: rgba(31, 94, 78, 0.18);
+  --link: #b20f29;
+  --link-hover: #8f0b20;
+  --accent-on-dark: #ff8e99;   /* links and focus on dark bands */
+  --accent-soft: rgba(196, 18, 48, 0.1);
+  --accent-ring: rgba(196, 18, 48, 0.22);
   --pill-glow: rgba(255, 255, 255, 0.12);
-  --logo-bg: #1f5e4e;
-  --logo-mark: #f2c46b;
+  --logo-bg: #c41230;
+  --logo-mark: #ffffff;
   --ring-track: #3a3a3c;
-  --ring-fill: #7fd8b8;
+  --ring-fill: #c41230;
 
   /* ---- Colors: status (always paired with a text label and icon) ---- */
   --covered-fg: #1b6b43;
@@ -141,18 +141,18 @@
    Only color tokens change here; the palette follows the team's dark colors. */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #121214;
-  --bg-alt: #1c1c1e;
-  --bg-dark: #242428;
-  --bg-dark-2: #323236;
-  --bg-dark-3: #404045;
-  --surface: #2a2a2e;
-  --card-tint: #1c1c1e;
-  --surface-raised: #2a2a2e;
-  --fill: #2a2a2e;
-  --chrome: rgba(18, 18, 20, 0.72);
-  --chrome-scrolled: rgba(18, 18, 20, 0.92);
-  --chrome-solid: rgba(18, 18, 20, 0.94);
+  --bg: #080809;
+  --bg-alt: #111113;
+  --bg-dark: #151518;
+  --bg-dark-2: #202024;
+  --bg-dark-3: #303035;
+  --surface: #151518;
+  --card-tint: #111113;
+  --surface-raised: #202024;
+  --fill: #202024;
+  --chrome: rgba(8, 8, 9, 0.76);
+  --chrome-scrolled: rgba(8, 8, 9, 0.94);
+  --chrome-solid: rgba(8, 8, 9, 0.96);
   --separator: rgba(255, 255, 255, 0.1);
   --separator-strong: rgba(255, 255, 255, 0.18);
   --hover-tint: rgba(255, 255, 255, 0.07);
@@ -161,12 +161,16 @@
   --backdrop: rgba(0, 0, 0, 0.6);
   --ink: #f5f5f7;
   --ink-2: #a1a1a6;
-  --accent: #7fd8b8;
-  --on-accent: #0d2b23;
-  --link: #7fd8b8;
-  --link-hover: #a2e6cd;
-  --accent-soft: rgba(127, 216, 184, 0.16);
-  --accent-ring: rgba(127, 216, 184, 0.28);
+  --accent: #ff5968;
+  --on-accent: #1a0508;
+  --link: #ff7884;
+  --link-hover: #ffa0a8;
+  --accent-soft: rgba(255, 89, 104, 0.16);
+  --accent-ring: rgba(255, 89, 104, 0.3);
+  --accent-on-dark: #ff8e99;
+  --logo-bg: #c41230;
+  --logo-mark: #ffffff;
+  --ring-fill: #ff5968;
   --pill-glow: rgba(255, 255, 255, 0.12);
   --covered-fg: #8be0b0;
   --covered-bg: #17392a;
