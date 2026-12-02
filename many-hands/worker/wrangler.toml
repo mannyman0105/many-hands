@@ -1,0 +1,20 @@
+# Many Hands chat proxy. Holds the OpenRouter key so the browser never sees it.
+# The key is a secret, never a var:  npx wrangler secret put OPENROUTER_API_KEY
+name = "many-hands-chat"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+[vars]
+# Your Firebase project ID (src/firebase.config.js > projectId). ID tokens from any other project are rejected.
+FIREBASE_PROJECT_ID = "many-hands-b1e0f"
+# Comma-separated origins allowed to call this Worker. Origins only: no path, no trailing slash.
+ALLOWED_ORIGINS = "https://mannyman0105.github.io,https://jmiel-tech.github.io,http://localhost:5173"
+# Sent to OpenRouter as HTTP-Referer.
+SITE_URL = "https://mannyman0105.github.io/many-hands/"
+
+# Per-user rate limit counters (created with: npx wrangler kv namespace create RATE_LIMIT).
+# The id only names the store in your Cloudflare account; it isn't a secret.
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "c4d7d54565d7475e8c0932a9c8209fce"
