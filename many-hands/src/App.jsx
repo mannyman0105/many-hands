@@ -22,6 +22,7 @@ import ChatRoom from './pages/ChatRoom.jsx';
 import Me from './pages/Me.jsx';
 import EditProfile from './pages/EditProfile.jsx';
 import Admin from './pages/Admin.jsx';
+import Help from './pages/Help.jsx';
 
 function Gate() {
   const { user, member, banned, isAdmin } = useAuth();
@@ -54,6 +55,7 @@ function Gate() {
             <Route path="messages/:conversationId" element={<Conversation />} />
             <Route path="chat" element={<Chat />} />
             <Route path="chat/:roomId" element={<ChatRoom />} />
+            <Route path="help" element={<Help />} />
             <Route path="me" element={<Me />}>
               <Route path="edit" element={<EditProfile />} />
             </Route>

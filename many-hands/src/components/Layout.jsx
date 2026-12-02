@@ -14,6 +14,7 @@ const LINKS = [
   { to: '/messages', label: 'Messages', icon: Icons.messages },
   { to: '/chat', label: 'Chat', icon: Icons.chat },
   { to: '/me', label: 'Me', icon: Icons.me },
+  { to: '/help', label: 'Help', icon: Icons.help },
 ];
 const ADMIN_LINK = { to: '/admin', label: 'Admin', icon: Icons.admin };
 

@@ -46,22 +46,28 @@ export default function Home() {
         </div>
       </section>
 
-      {mine.length > 0 && (
-        <section aria-labelledby="h-mine" className="band band-tight">
-          <div className="band-inner">
-            <div className="section-head">
-              <h2 id="h-mine" className="headline">Your tasks.</h2>
-              <p className="sub">
-                {mine.length} on your plate{overdue > 0 && `, ${overdue} overdue`}. Soonest due first.
-              </p>
-            </div>
+      <section aria-labelledby="h-mine" className="band band-tight">
+        <div className="band-inner">
+          <div className="section-head">
+            <h2 id="h-mine" className="headline">My tasks.</h2>
+            <p className="sub">
+              {mine.length
+                ? `${mine.length} on your plate${overdue > 0 ? `, ${overdue} overdue` : ''}. Soonest due first.`
+                : 'Tasks assigned to you will appear here.'}
+            </p>
+          </div>
+          {mine.length ? (
             <div className="grid grid-issues">
               {mine.map((task) => <MyTaskCard key={task.id} task={task} />)}
             </div>
+          ) : (
+            <p className="empty">No active tasks assigned to you right now. <button type="button" className="textlink" onClick={scrollToOpen}>Find a task</button>.</p>
+          )}
+          {mine.length > 0 && (
             <p className="center-text more-link"><Link to="/me" className="textlink">Everything you're on, including finished tasks<Icons.chevron /></Link></p>
-          </div>
-        </section>
-      )}
+          )}
+        </div>
+      </section>
 
       <section aria-labelledby="h-open" className="band band-alt">
         <div className="band-inner">
